@@ -184,41 +184,41 @@ lfs<span class="w"> </span>setstripe<span class="w"> </span>-c<span class="w"> <
 <span class="w">    </span><span class="c1"># for checkpoint files to look through</span>
 <span class="w">    </span><span class="nv">chk</span><span class="o">=</span><span class="nv">$1</span>
 
-<span class="w">    </span><span class="c1"># find the latest 2 restart files.  This way if the latest didn&#39;t</span>
+<span class="w">    </span><span class="c1"># find the latest 2 restart files.  This way if the latest didn't</span>
 <span class="w">    </span><span class="c1"># complete we fall back to the previous one.</span>
-<span class="w">    </span><span class="nv">temp_files</span><span class="o">=</span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">chk</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>-print<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-2<span class="k">)</span>
-<span class="w">    </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="w">    </span><span class="nv">temp_files</span><span class="o">=</span><span class="k">$(</span>find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">chk</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-print<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-2<span class="k">)</span>
+<span class="w">    </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="si">${</span><span class="nv">temp_files</span><span class="si">}</span>
 <span class="w">    </span><span class="k">do</span>
-<span class="w">        </span><span class="c1"># the Header is the last thing written -- check if it&#39;s there, otherwise,</span>
+<span class="w">        </span><span class="c1"># the Header is the last thing written -- check if it's there, otherwise,</span>
 <span class="w">        </span><span class="c1"># fall back to the second-to-last check file written</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">f</span><span class="si">}</span>/Header<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">            </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="w">            </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">        </span><span class="k">else</span>
-<span class="w">            </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">f</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">            </span><span class="nv">restartFile</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">        </span><span class="k">fi</span>
 <span class="w">    </span><span class="k">done</span>
 
 <span class="o">}</span>
 
 <span class="c1"># look for 7-digit chk files</span>
-find_chk_file<span class="w"> </span><span class="s2">&quot;*chk???????&quot;</span>
+find_chk_file<span class="w"> </span><span class="s2">"*chk???????"</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># look for 6-digit chk files</span>
-<span class="w">    </span>find_chk_file<span class="w"> </span><span class="s2">&quot;*chk??????&quot;</span>
+<span class="w">    </span>find_chk_file<span class="w"> </span><span class="s2">"*chk??????"</span>
 <span class="k">fi</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># look for 5-digit chk files</span>
-<span class="w">    </span>find_chk_file<span class="w"> </span><span class="s2">&quot;*chk?????&quot;</span>
+<span class="w">    </span>find_chk_file<span class="w"> </span><span class="s2">"*chk?????"</span>
 <span class="k">fi</span>
 
 <span class="c1"># restartString will be empty if no chk files are found -- i.e. new run</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nv">restartString</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">restartString</span><span class="o">=</span><span class="s2">""</span>
 <span class="k">else</span>
-<span class="w">    </span><span class="nv">restartString</span><span class="o">=</span><span class="s2">&quot;amr.restart=</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="nv">restartString</span><span class="o">=</span><span class="s2">"amr.restart=</span><span class="si">${</span><span class="nv">restartFile</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">fi</span>
 
 
@@ -231,7 +231,7 @@ rm<span class="w"> </span>-f<span class="w"> </span>dump_and_stop
 <span class="w">    </span>touch<span class="w"> </span>dump_and_stop
 <span class="w">    </span><span class="c1"># disable this signal handler</span>
 <span class="w">    </span><span class="nb">trap</span><span class="w"> </span>-<span class="w"> </span>URG
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;BATCH: allocation ending soon; telling Castro to dump a checkpoint and stop&quot;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"BATCH: allocation ending soon; telling Castro to dump a checkpoint and stop"</span>
 <span class="o">}</span>
 <span class="nb">trap</span><span class="w"> </span>sig_handler<span class="w"> </span>URG
 
@@ -241,27 +241,27 @@ rm<span class="w"> </span>-f<span class="w"> </span>dump_and_stop
 <span class="nb">export</span><span class="w"> </span><span class="nv">TOTAL_NMPI</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="si">${</span><span class="nv">SLURM_JOB_NUM_NODES</span><span class="si">}</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="si">${</span><span class="nv">NMPI_PER_NODE</span><span class="si">}</span><span class="w"> </span><span class="k">))</span>
 
 <span class="k">function</span><span class="w"> </span>check_restart<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;RESTART CHECK!!!&quot;</span>
-<span class="w">    </span><span class="nv">outfile</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SLURM_JOB_NAME</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">SLURM_JOB_ID</span><span class="si">}</span><span class="s2">.out&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;RESTART CHECK: checking </span><span class="si">${</span><span class="nv">outfile</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nv">restart_success</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span><span class="s2">&quot;Restart time&quot;</span><span class="w"> </span><span class="si">${</span><span class="nv">outfile</span><span class="si">}</span><span class="k">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">       </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;RESTART CHECK: canceling job&quot;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"RESTART CHECK!!!"</span>
+<span class="w">    </span><span class="nv">outfile</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SLURM_JOB_NAME</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">SLURM_JOB_ID</span><span class="si">}</span><span class="s2">.out"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"RESTART CHECK: checking </span><span class="si">${</span><span class="nv">outfile</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nv">restart_success</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span><span class="s2">"Restart time"</span><span class="w"> </span><span class="si">${</span><span class="nv">outfile</span><span class="si">}</span><span class="k">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"1"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">       </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"RESTART CHECK: canceling job"</span>
 <span class="w">       </span>date
 <span class="w">       </span>scancel<span class="w"> </span><span class="nv">$SLURM_JOB_ID</span>
 <span class="w">    </span><span class="k">else</span>
-<span class="w">       </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;RESTART CHECK: restart appears to be successful&quot;</span>
+<span class="w">       </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"RESTART CHECK: restart appears to be successful"</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="o">}</span>
 
 
-<span class="c1"># frontier&#39;s file system is troublesome, so modify the way</span>
+<span class="c1"># frontier's file system is troublesome, so modify the way</span>
 <span class="c1"># we have AMReX does I/O</span>
 
-<span class="nv">FILE_IO_PARAMS</span><span class="o">=</span><span class="s2">&quot;</span>
+<span class="nv">FILE_IO_PARAMS</span><span class="o">=</span><span class="s2">"</span>
 <span class="s2">amr.plot_nfiles = -1</span>
 <span class="s2">amr.checkpoint_nfiles = -1</span>
-<span class="s2">&quot;</span>
+<span class="s2">"</span>
 
 <span class="nb">echo</span><span class="w"> </span>appending<span class="w"> </span>parameters:<span class="w"> </span><span class="si">${</span><span class="nv">FILE_IO_PARAMS</span><span class="si">}</span>
 
@@ -300,6 +300,7 @@ warning signal and the end of the allocation by adjusting the
 which means you’ll get one from the <code class="docutils literal notranslate"><span class="pre">dump_and_stop</span></code>, which may not be at the same
 time intervals as your <code class="docutils literal notranslate"><span class="pre">amr.plot_per</span></code>.  To suppress this, set:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>amr.write_plotfile_with_checkpoint<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+castro.output_at_completion<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
 </div>

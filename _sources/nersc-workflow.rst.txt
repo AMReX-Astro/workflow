@@ -62,6 +62,7 @@ does the following:
    ::
 
       amr.write_plotfile_with_checkpoint = 0
+      castro.output_at_completion = 0
 
 CPU jobs
 ^^^^^^^^

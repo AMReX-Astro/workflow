@@ -88,6 +88,7 @@ where ``frontier.slurm`` is the name of the submission script.
    ::
 
       amr.write_plotfile_with_checkpoint = 0
+      castro.output_at_completion = 0
 
 Also see the WarpX docs: https://warpx.readthedocs.io/en/latest/install/hpc/frontier.html
 
